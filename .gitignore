@@ -1,0 +1,36 @@
+# Secretos y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json
+
+# Configuración local de agentes y taste (no viaja con el repo)
+.commandcode/
+
+# Backend Go
+backend/bin/
+backend/inspector
+backend/inspector.exe
+backend/coverage.out
+
+# Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.rsbuild/
+frontend/test-results/
+frontend/playwright-report/
+.pnpm-store/
+coverage.out
+
+# Entorno y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
