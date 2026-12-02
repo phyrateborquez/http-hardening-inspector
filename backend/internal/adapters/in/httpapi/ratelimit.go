@@ -98,7 +98,16 @@ func minFloat(a float64, b float64) float64 {
 	return b
 }
 
+// flyClientIPHeader la inyecta el proxy de Fly.io en cada peticion. Solo es
+// fiable cuando Fly es la unica entrada al proceso: X-Forwarded-For se ignora
+// a proposito porque es falsificable sin un proxy conocido.
+const flyClientIPHeader = "Fly-Client-IP"
+
 func clientKey(r *http.Request) string {
+	if ip := net.ParseIP(r.Header.Get(flyClientIPHeader)); ip != nil {
+		return ip.String()
+	}
+
 	host, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
 		if r.RemoteAddr == "" {

@@ -1,0 +1,50 @@
+# fly.toml — despliegue de http-hardening-inspector en Fly.io
+#
+# La imagen la construye el Dockerfile de la raiz (multietapa: frontend Vue
+# compilado + binario Go sobre distroless). El contenedor ya sirve la UI y la
+# API en el mismo origen y puerto (CMD del Dockerfile: -addr :8080
+# -static-dir /static), asi que no hace falta configuracion adicional.
+
+app = "http-hardening-inspector"
+# Ashburn (US East). Alternativas segun la lista vigente de Fly: gru (Sao Paulo)
+# queda mas cerca de Chile pero no figura como gateway; iad es el mal menor con
+# capacidad estable. Fly no tiene region en Santiago.
+primary_region = "iad"
+
+[build]
+
+# No hay migraciones ni tareas de arranque. Dejarlo vacio es obligatorio en la
+# practica: release_command se ejecuta en una VM temporal de la imagen y
+# distroless no tiene shell.
+[deploy]
+  release_command = ""
+
+# La aplicacion se configura por flags (CMD del Dockerfile), no por variables
+# de entorno, asi que no hay configuracion de aplicacion que inyectar aqui.
+# Para cambiar limites se sobreescribe el comando, por ejemplo:
+#   [processes]
+#     app = "/inspector -addr :8080 -static-dir /static -rate-per-minute 20 -rate-burst 5"
+[env]
+
+[http_service]
+  internal_port = 8080
+  force_https = true # el borde termina TLS; necesario para que HSTS aplique (F-03)
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  # 0 ahorra coste; 1 evita el arranque en frio y conserva los cubos en memoria.
+  min_machines_running = 1
+  processes = ["app"]
+
+  # No hay /healthz (F-02): la sonda usa "/", que devuelve el index.html del
+  # frontend con 200 mientras el proceso este vivo.
+  [[http_service.checks]]
+    grace_period = "5s"
+    interval = "30s"
+    method = "GET"
+    path = "/"
+    timeout = "5s"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "256mb"
