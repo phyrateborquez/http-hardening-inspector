@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, monospace;
+  --color-grade-a-plus: #15803d;
+  --color-grade-a: #16a34a;
+  --color-grade-b: #ca8a04;
+  --color-grade-c: #ea580c;
+  --color-grade-d: #dc2626;
+  --color-grade-f: #991b1b;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
