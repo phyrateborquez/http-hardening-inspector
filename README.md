@@ -86,3 +86,5 @@ docker run --rm -p 8080:8080 http-hardening-inspector
 - `docs/ui-ux-style-guide.md` — guia visual y de accesibilidad.
 - `docs/tech-debt.md` — deuda tecnica conocida.
 - `docs/adr/` — decisiones de arquitectura.
+
+NOTA: esto fue construido por agentes de IA, en la marcha blanca de un workflow agéntico recién creado.
