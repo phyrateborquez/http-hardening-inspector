@@ -106,7 +106,7 @@ embebida en los dos prefijos NAT64.
 
 ## TD-005 — Frontend no renderizado en un navegador real
 
-**Estado: cerrada localmente; pendiente de confirmar en CI** el 2026-12-02.
+**Estado: RESUELTA y verificada en CI** el 2026-12-02.
 
 Se añadió Playwright 1.65.2 (`@playwright/test`, versión exacta) con un humo de dos
 casos en `frontend/e2e/smoke.spec.ts`:
@@ -120,15 +120,17 @@ El e2e arranca `npm run build && npm run preview` en `127.0.0.1:4173` y no depen
 la API real ni de red externa. Ejecutado en esta máquina: **2/2 tests en verde**.
 
 CI incorpora un job `e2e` separado con `npx playwright install --with-deps chromium` y
-subida del informe si falla. Lo que solo puede confirmar CI es la instalación de las
-dependencias de sistema en Ubuntu y el coste real del job.
+subida del informe si falla. Primera ejecución real en GitHub Actions: job
+**Frontend (Playwright) en verde en 38 s**, con la instalación de Chromium y sus
+dependencias de sistema incluidas. Repositorio:
+`https://github.com/phyrateborquez/http-hardening-inspector`.
 
 Limitación consciente: el humo valida el render de la interfaz con respuestas
 controladas, no la integración completa navegador → binario Go sirviendo `dist`.
 
 ## TD-006 — Imagen de contenedor no construida localmente
 
-**Estado: verificación añadida a CI; pendiente de la primera ejecución** el 2026-12-02.
+**Estado: RESUELTA y verificada en CI** el 2026-12-02.
 
 No hay Docker instalado en esta máquina. El `Dockerfile` es multietapa (Node para el
 frontend, Go para el binario estático, `distroless/static:nonroot` como imagen final) y
@@ -144,9 +146,12 @@ y comprueba con `curl`:
 - `docker stop` termina sin error (apagado ordenado).
 
 Sustituto local aplicado: el mismo binario con `-static-dir ../frontend/dist` se probó
-a mano (200, CSP y 422) y la suite de integración ya cubre ese comportamiento. Lo que
-solo puede confirmar CI es la construcción en `node:24-alpine`/`golang:1.26-alpine`, el
-arranque de distroless, el UID 65532, los CA y el tamaño final.
+a mano (200, CSP y 422) y la suite de integración ya cubre ese comportamiento.
+
+Primera ejecución real en GitHub Actions: job **Container image en verde en 1 m 59 s**.
+Se construyeron `node:24-alpine` y `golang:1.26-alpine`, arrancó
+`distroless/static-debian12:nonroot` y pasaron todas las comprobaciones, incluido el
+archivo de CA y el 422 del escudo SSRF dentro del contenedor.
 
 **Riesgo concreto:** `distroless/static` incluye certificados CA, necesarios para las
 peticiones HTTPS salientes; si se cambiara la imagen base por `scratch`, el escudo SSRF

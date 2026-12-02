@@ -1,5 +1,7 @@
 # HTTP Hardening Inspector
 
+[![CI](https://github.com/phyrateborquez/http-hardening-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/phyrateborquez/http-hardening-inspector/actions/workflows/ci.yml)
+
 Auditor de cabeceras de seguridad HTTP. Introduce una URL y obtiene una nota de **A+ a F**,
 el detalle de cada cabecera y los cambios exactos para corregirla en **Cloudflare** o
 **Apache (`.htaccess`)**.
