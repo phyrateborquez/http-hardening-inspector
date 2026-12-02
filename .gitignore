@@ -17,6 +17,7 @@ backend/bin/
 backend/inspector
 backend/inspector.exe
 backend/coverage.out
+backend/coverage
 
 # Frontend
 node_modules/
